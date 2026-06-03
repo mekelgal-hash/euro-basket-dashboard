@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דשבורד מודיעין כדורסל אירופי | European Basketball Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="data.js"></script>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#121c30; --panel2:#0f1829; --line:#22304d;
+    --ink:#e8eefc; --muted:#93a4c4; --accent:#f5a623; --accent2:#3da5ff;
+    --good:#34c77b; --warn:#e8b339; --bad:#f06868;
+    --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,#0a1019,#0b1220 320px);
+    color:var(--ink);
+    font-family:"Heebo","Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  html[lang="en"] body{font-family:"Inter","Heebo",sans-serif}
+  .force-en{font-family:"Inter","Heebo",sans-serif; direction:ltr; unicode-bidi:isolate;}
+  a{color:var(--accent2); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{position:sticky; top:0; z-index:50;
+    background:rgba(9,15,26,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .bar{max-width:1180px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .ball{width:38px;height:38px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff9d3c,#d2691e);
+    box-shadow:inset 0 -4px 8px rgba(0,0,0,.35); position:relative; flex:none}
+  .ball::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(0,0,0,.4)}
+  .ball::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:1.5px;transform:translateX(-50%);background:rgba(0,0,0,.45)}
+  .title-block h1{font-size:1.05rem;margin:0;font-weight:800;letter-spacing:.2px}
+  .title-block .sub{font-size:.74rem;color:var(--muted);font-weight:400}
+  .spacer{flex:1}
+  .meta-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{font-size:.72rem;background:var(--panel);border:1px solid var(--line); padding:5px 10px;border-radius:999px;color:var(--muted);white-space:nowrap}
+  .chip b{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    background:linear-gradient(180deg,#ffb84d,#f5a623);color:#22160a;
+    font-weight:800;font-size:.84rem;border:0;border-radius:10px; padding:9px 14px;box-shadow:var(--shadow);transition:transform .08s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+  main{max-width:1180px;margin:0 auto;padding:22px 20px 70px}
+  .phase{background:var(--panel2);border:1px solid var(--line); border-inline-start:3px solid var(--accent);
+    border-radius:12px;padding:12px 16px;margin-bottom:22px;font-size:.9rem;color:var(--muted)}
+  .phase b{color:var(--ink)}
+
+  section{margin:30px 0}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+  .sec-head .num{font-size:.8rem;font-weight:800;color:var(--accent);
+    background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35);
+    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+  .sec-head h2{font-size:1.18rem;margin:0;font-weight:800}
+  .sec-head .en-sub{font-size:.78rem;color:var(--muted);font-weight:400}
+
+  .grid{display:grid;gap:14px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px; padding:14px 16px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:.98rem}
+  .card ul{margin:6px 0 0;padding-inline-start:18px}
+  .card li{margin:4px 0;font-size:.88rem;color:#cdd8ef}
+
+  .exec{display:grid;gap:10px}
+  .exec .row{display:flex;gap:12px;align-items:flex-start; background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .exec .rk{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    font-weight:800;background:linear-gradient(180deg,#1c2c49,#152139);border:1px solid var(--line);color:var(--accent2)}
+  .exec .row.top .rk{background:linear-gradient(180deg,#ffb84d,#f5a623);color:#22160a;border:0}
+  .exec .txt{flex:1;font-size:.9rem}
+  .exec .cat{font-size:.72rem;color:var(--muted);margin-top:3px}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.85rem}
+  thead th{background:var(--panel2);color:var(--muted);text-align:start;font-weight:600;
+    padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(61,165,255,.05)}
+
+  .badge{display:inline-block;font-size:.7rem;font-weight:800;border-radius:6px;padding:2px 7px;line-height:1.5;white-space:nowrap}
+  .rA{background:rgba(52,199,123,.16);color:#6fe3a6;border:1px solid rgba(52,199,123,.4)}
+  .rB{background:rgba(232,179,57,.16);color:#f1cf6e;border:1px solid rgba(232,179,57,.4)}
+  .rC{background:rgba(240,104,104,.16);color:#ff9a9a;border:1px solid rgba(240,104,104,.4)}
+  .rN{background:rgba(147,164,196,.14);color:var(--muted);border:1px solid var(--line)}
+  .st{font-weight:700;font-size:.78rem}
+  .st-official{color:#6fe3a6}
+  .st-adv{color:#9fd0ff}
+  .st-rumor{color:#f1cf6e}
+  .hl{border-inline-start:3px solid transparent}
+  .hl-el{border-inline-start-color:var(--accent)}
+  .hl-nba{border-inline-start-color:#ff6b6b}
+  .hl-domestic{border-inline-start-color:#3da5ff}
+
+  .three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .three .card.opp{border-top:3px solid var(--good)}
+  .three .card.tr{border-top:3px solid var(--accent2)}
+  .three .card.rk2{border-top:3px solid var(--bad)}
+
+  .open-items{background:rgba(240,104,104,.07);border:1px solid rgba(240,104,104,.3); border-radius:14px;padding:14px 18px}
+  .open-items h3{margin:0 0 8px;color:#ff9a9a;font-size:.98rem}
+  .open-items ol{margin:0;padding-inline-start:20px}
+  .open-items li{margin:5px 0;font-size:.88rem}
+
+  .sources{columns:2;column-gap:24px;font-size:.8rem}
+  .sources a{display:block;margin:4px 0;break-inside:avoid;color:var(--muted)}
+  .sources a:hover{color:var(--accent2)}
+
+  footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--muted); font-size:.76rem;border-top:1px solid var(--line);text-align:center}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--muted);margin-top:6px}
+  .legend span b{color:var(--ink)}
+
+  @media (max-width:620px){
+    .title-block h1{font-size:.95rem}
+    .sources{columns:1}
+    .meta-chips .chip.hide-sm{display:none}
+  }
+  @media print{
+    body{background:#fff;color:#000}
+    header,.btn,#refreshHint{display:none !important}
+    .card,.table-wrap,.exec .row,.phase,.open-items{box-shadow:none;border-color:#bbb}
+    a{color:#000} section{break-inside:avoid}
+  }
+  .pdf-mode{background:#fff !important;color:#111 !important}
+  .pdf-mode .card,.pdf-mode .table-wrap,.pdf-mode .exec .row,.pdf-mode .phase{background:#fff !important;border-color:#ccc !important;color:#111 !important}
+  .pdf-mode td,.pdf-mode li,.pdf-mode .card li,.pdf-mode .phase{color:#222 !important}
+  .pdf-mode thead th{background:#f0f0f0 !important;color:#333 !important}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <div class="ball"></div>
+      <div class="title-block">
+        <h1 id="brandTitle"></h1>
+        <div class="sub" id="brandSub"></div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="meta-chips">
+      <span class="chip" id="chipDate"></span>
+      <span class="chip hide-sm" id="chipWindow"></span>
+      <span class="chip hide-sm" id="chipUpdated"></span>
+    </div>
+    <button class="btn ghost" id="langBtn" title="Switch language / החלף שפה"></button>
+    <button class="btn" id="pdfBtn"></button>
+  </div>
+</header>
+
+<main id="report">
+  <div class="phase" id="phase"></div>
+
+  <section><div class="sec-head"><span class="num">1</span><h2 data-k="s1"></h2><span class="en-sub" data-ksub="s1"></span></div>
+    <div class="exec" id="execList"></div></section>
+
+  <section><div class="sec-head"><span class="num">2</span><h2 data-k="s2"></h2><span class="en-sub" data-ksub="s2"></span></div>
+    <div class="table-wrap"><table id="transfersTable"><thead><tr>
+      <th data-k="t_player"></th><th data-k="t_current"></th><th data-k="t_new"></th>
+      <th data-k="t_status"></th><th data-k="t_rel"></th><th data-k="t_notes"></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="legend" id="transferLegend"></div></section>
+
+  <section><div class="sec-head"><span class="num">3</span><h2 data-k="s3"></h2><span class="en-sub" data-ksub="s3"></span></div>
+    <div class="grid cards">
+      <div class="card" style="grid-column:1/-1"><h3 data-k="c_champ"></h3><p id="elChampion" style="margin:0;font-size:.9rem"></p></div>
+      <div class="card"><h3 data-k="c_news"></h3><ul id="elNews"></ul></div>
+      <div class="card"><h3 data-k="c_stand"></h3><ul id="elStandings"></ul></div>
+      <div class="card"><h3>MVP</h3><p id="elMvp" style="margin:0;font-size:.88rem"></p></div>
+    </div></section>
+
+  <section><div class="sec-head"><span class="num">4</span><h2 data-k="s4"></h2><span class="en-sub" data-ksub="s4"></span></div>
+    <div class="table-wrap"><table id="domesticTable"><thead><tr>
+      <th data-k="d_league"></th><th data-k="d_status"></th><th data-k="d_note"></th><th data-k="t_rel"></th>
+    </tr></thead><tbody></tbody></table></div></section>
+
+  <section><div class="sec-head"><span class="num">5</span><h2 data-k="s5"></h2><span class="en-sub" data-ksub="s5"></span></div>
+    <div class="grid cards">
+      <div class="card" style="grid-column:1/-1"><h3 data-k="c_winner"></h3><p id="ilWinner" style="margin:0;font-size:.88rem"></p></div>
+      <div class="card hl hl-el"><h3 data-k="c_jlm"></h3><ul id="ilJlm"></ul></div>
+      <div class="card"><h3 data-k="c_mac"></h3><ul id="ilMac"></ul></div>
+      <div class="card"><h3 data-k="c_other"></h3><ul id="ilOther"></ul></div>
+    </div></section>
+
+  <section><div class="sec-head"><span class="num">6</span><h2 data-k="s6"></h2><span class="en-sub" data-ksub="s6"></span></div>
+    <div class="table-wrap"><table id="prospectsTable"><thead><tr>
+      <th data-k="t_player"></th><th data-k="p_age"></th><th data-k="t_current"></th><th data-k="p_pos"></th>
+      <th data-k="p_form"></th><th data-k="p_rec"></th>
+    </tr></thead><tbody></tbody></table></div></section>
+
+  <section><div class="sec-head"><span class="num">7</span><h2 data-k="s7"></h2><span class="en-sub" data-ksub="s7"></span></div>
+    <div class="table-wrap"><table id="coachingTable"><thead><tr>
+      <th data-k="t_current"></th><th data-k="co_move"></th><th data-k="co_detail"></th><th data-k="t_rel"></th>
+    </tr></thead><tbody></tbody></table></div></section>
+
+  <section><div class="sec-head"><span class="num">8</span><h2 data-k="s8"></h2><span class="en-sub" data-ksub="s8"></span></div>
+    <div class="card"><ul id="analyticsList"></ul></div></section>
+
+  <section><div class="sec-head"><span class="num">9</span><h2 data-k="s9"></h2><span class="en-sub" data-ksub="s9"></span></div>
+    <div class="table-wrap"><table id="watchTable"><thead><tr>
+      <th>#</th><th data-k="w_match"></th><th data-k="w_comp"></th><th data-k="w_why"></th>
+    </tr></thead><tbody></tbody></table></div></section>
+
+  <section><div class="sec-head"><span class="num">10</span><h2 data-k="s10"></h2><span class="en-sub" data-ksub="s10"></span></div>
+    <div class="grid three">
+      <div class="card opp"><h3 data-k="c_opp"></h3><ul id="stOpp"></ul></div>
+      <div class="card tr"><h3 data-k="c_trends"></h3><ul id="stTrends"></ul></div>
+      <div class="card rk2"><h3 data-k="c_risks"></h3><ul id="stRisks"></ul></div>
+    </div></section>
+
+  <section><div class="open-items"><h3 data-k="c_open"></h3><ol id="openItems"></ol></div></section>
+
+  <section><div class="sec-head"><h2 data-k="s_src"></h2><span class="en-sub" data-ksub="s_src"></span></div>
+    <div class="sources force-en" id="sources"></div></section>
+</main>
+
+<footer><span data-k="footer"></span> · <span id="refreshHint" class="force-en"></span></footer>
+
+<script>
+(function(){
+  const D = window.DASHBOARD_DATA;
+  if(!D){ document.body.innerHTML = '<p style="padding:40px;text-align:center">data.js failed to load / data.js לא נטען.</p>'; return; }
+  const $ = s => document.querySelector(s);
+  const esc = t => (t==null?'':String(t)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  let LANG = localStorage.getItem('ebd_lang') || 'he';
+
+  // resolve a value: {en,he} -> string for current lang; plain string -> unchanged
+  const t = v => (v && typeof v==='object' && !Array.isArray(v)) ? (v[LANG] ?? v.en ?? '') : v;
+
+  const UI = {
+    he: {
+      brandTitle:"דשבורד מודיעין כדורסל אירופי", brandSub:"מודיעין כדורסל אירופי — תדריך לחדר ההנהלה",
+      pdf:"⬇️ הורדת PDF", lang:"🌐 EN", phaseLabel:"שלב נוכחי:",
+      s1:"תקציר מנהלים", s2:"שוק ההעברות", s3:"מודיעין יורוליג", s4:"ליגות מקומיות", s5:"כדורסל ישראלי",
+      s6:"מאגר טאלנטים", s7:"מאמנים והנהלות", s8:"פינת האנליטיקה", s9:"משחקי היום", s10:"תובנות אסטרטגיות", s_src:"מקורות",
+      sub1:"Executive Summary — Top 10", sub2:"Transfer Market Intelligence", sub3:"EuroLeague Intelligence",
+      sub4:"Domestic League Intelligence", sub5:"Israeli Basketball — Priority", sub6:"European Prospect Tracker (U-23)",
+      sub7:"Coaching & Front Office", sub8:"Analytics Corner", sub9:"Today's Must-Watch Games", sub10:"Strategic Insights", subsrc:"Sources",
+      t_player:"שחקן", t_current:"מועדון נוכחי", t_new:"חדש / שמועה", t_status:"סטטוס", t_rel:"מהימנות", t_notes:"הערות",
+      d_league:"ליגה", d_status:"סטטוס", d_note:"הערה", p_age:"גיל", p_pos:"עמדה", p_form:"כושר אחרון", p_rec:"המלצה",
+      co_move:"שינוי", co_detail:"פירוט", w_match:"מפגש", w_comp:"תחרות", w_why:"למה זה חשוב",
+      c_champ:"🏆 אלופה", c_news:"חדשות מרכזיות", c_stand:"טבלה סופית (פיינל פור)",
+      c_winner:"ליגת ווינר", c_jlm:"🔴 הפועל ירושלים", c_mac:"🟡 מכבי תל אביב", c_other:"מועדונים נוספים",
+      c_opp:"🟢 הזדמנויות שוק", c_trends:"🔵 מגמות", c_risks:"🔴 סיכונים", c_open:"⚠️ פריטים לאימות",
+      footer:"דשבורד מודיעין כדורסל אירופי · הופק עבור קבוצת הבעלות וההנהלה",
+      legend:["<b>A</b> = מקורות מאומתים","<b>B</b> = מקור פנימי אמין","<b>C</b> = ספקולציה","🟠 יורוליג · 🔴 NBA→אירופה · 🔵 מקומי"],
+      pdfBusy:"מכין PDF…", locale:"he-IL"
+    },
+    en: {
+      brandTitle:"European Basketball Intelligence", brandSub:"Front-Office Daily Briefing",
+      pdf:"⬇️ Download PDF", lang:"🌐 עב", phaseLabel:"Current phase:",
+      s1:"Executive Summary", s2:"Transfer Market", s3:"EuroLeague", s4:"Domestic Leagues", s5:"Israeli Basketball",
+      s6:"Prospect Tracker", s7:"Coaching & Front Office", s8:"Analytics", s9:"Must-Watch Games", s10:"Strategic Insights", s_src:"Sources",
+      sub1:"תקציר מנהלים — 10 המובילים", sub2:"שוק ההעברות", sub3:"מודיעין יורוליג", sub4:"ליגות מקומיות", sub5:"כדורסל ישראלי",
+      sub6:"מאגר טאלנטים (עד 23)", sub7:"מאמנים והנהלות", sub8:"פינת אנליטיקה", sub9:"משחקי היום", sub10:"תובנות אסטרטגיות", subsrc:"מקורות",
+      t_player:"Player", t_current:"Current Club", t_new:"New / Rumored", t_status:"Status", t_rel:"Rel.", t_notes:"Notes",
+      d_league:"League", d_status:"Status", d_note:"Note", p_age:"Age", p_pos:"Pos", p_form:"Recent Form", p_rec:"Recommendation",
+      co_move:"Movement", co_detail:"Detail", w_match:"Matchup", w_comp:"Competition", w_why:"Why It Matters",
+      c_champ:"🏆 Champion", c_news:"Key News", c_stand:"Final Standings (F4)",
+      c_winner:"Winner League", c_jlm:"🔴 Hapoel Jerusalem", c_mac:"🟡 Maccabi Tel Aviv", c_other:"Other Clubs",
+      c_opp:"🟢 Opportunities", c_trends:"🔵 Trends", c_risks:"🔴 Risks", c_open:"⚠️ Open Items to Confirm",
+      footer:"European Basketball Intelligence Dashboard · Prepared for the ownership & management group",
+      legend:["<b>A</b> = multiple confirmed sources","<b>B</b> = reliable insider","<b>C</b> = speculation","🟠 EuroLeague · 🔴 NBA→EU · 🔵 Domestic"],
+      pdfBusy:"Preparing PDF…", locale:"en-GB"
+    }
+  };
+
+  const relRaw = r => t(r);
+  const relClass = r => { const x=relRaw(r); if(/^A/.test(x))return'rA'; if(/^B/.test(x))return'rB'; if(/^C/i.test(x)||/unverified|מאומת/i.test(x))return'rC'; if(/—/.test(x))return'rN'; return'rB'; };
+  const relBadge = r => `<span class="badge ${relClass(r)}">${esc(relRaw(r))}</span>`;
+  const statusClass = s => { const x=t(s); return /Official|רשמי/i.test(x)?'st-official': /Advanced|מתקדם/i.test(x)?'st-adv':'st-rumor'; };
+  const hlClass = h => h==='el'?'hl hl-el': h==='nba'?'hl hl-nba': h==='domestic'?'hl hl-domestic':'';
+
+  function render(){
+    const U = UI[LANG];
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = (LANG==='he') ? 'rtl' : 'ltr';
+
+    // header + static labels
+    $('#brandTitle').textContent = U.brandTitle;
+    $('#brandSub').textContent = U.brandSub;
+    $('#pdfBtn').textContent = U.pdf;
+    $('#langBtn').textContent = U.lang;
+    $('#chipDate').innerHTML = '📅 <b>'+esc(t(D.meta.dateLabel))+'</b>';
+    $('#chipWindow').textContent = '⏱ '+t(D.meta.window);
+    $('#chipUpdated').textContent = '🔄 ' + new Date(D.meta.generatedAt).toLocaleString(U.locale,{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+    $('#phase').innerHTML = '<b>'+U.phaseLabel+'</b> ' + esc(t(D.meta.phase));
+    $('#refreshHint').textContent = 'Generated ' + D.meta.generatedAt;
+
+    document.querySelectorAll('[data-k]').forEach(el=>{ const k=el.getAttribute('data-k'); if(U[k]!=null) el.innerHTML=U[k]; });
+    document.querySelectorAll('[data-ksub]').forEach(el=>{ const k='sub'+el.getAttribute('data-ksub').replace('s',''); const kk=el.getAttribute('data-ksub')==='s_src'?'subsrc':k; if(U[kk]!=null) el.textContent=U[kk]; });
+
+    // 1 Exec
+    $('#execList').innerHTML = D.executiveSummary.map(e=>`
+      <div class="row ${e.rank<=3?'top':''}">
+        <div class="rk">${e.rank}</div>
+        <div class="txt"><div>${esc(t(e.title))}</div>
+          <div class="cat">${esc(t(e.category))} &nbsp;·&nbsp; ${relBadge(e.reliability)}</div></div>
+      </div>`).join('');
+
+    // 2 Transfers
+    $('#transfersTable tbody').innerHTML = D.transfers.map(tr=>`
+      <tr class="${hlClass(tr.highlight)}">
+        <td><b>${esc(t(tr.player))}</b></td><td>${esc(t(tr.current))}</td><td>${esc(t(tr.destination))}</td>
+        <td><span class="st ${statusClass(tr.status)}">${esc(t(tr.status))}</span></td>
+        <td>${relBadge(tr.reliability)}</td><td>${esc(t(tr.notes))}</td>
+      </tr>`).join('');
+    $('#transferLegend').innerHTML = U.legend.map(x=>`<span>${x}</span>`).join('');
+
+    // 3 EuroLeague
+    $('#elChampion').textContent = t(D.euroleague.champion);
+    $('#elNews').innerHTML = D.euroleague.keyNews.map(n=>`<li>${esc(t(n))}</li>`).join('');
+    $('#elStandings').innerHTML = D.euroleague.standings.map(s=>`<li><b>${s.pos}. ${esc(s.team)}</b> — ${esc(t(s.note))}</li>`).join('');
+    $('#elMvp').textContent = t(D.euroleague.mvp);
+
+    // 4 Domestic
+    $('#domesticTable tbody').innerHTML = D.domestic.map(d=>`
+      <tr><td><b>${esc(d.league)}</b></td><td>${esc(t(d.status))}</td><td>${esc(t(d.note))}</td><td>${relBadge(d.reliability)}</td></tr>`).join('');
+
+    // 5 Israel
+    $('#ilWinner').textContent = t(D.israel.winnerLeague);
+    $('#ilJlm').innerHTML = D.israel.hapoelJerusalem.map(x=>`<li>${esc(t(x))}</li>`).join('');
+    $('#ilMac').innerHTML = D.israel.maccabi.map(x=>`<li>${esc(t(x))}</li>`).join('');
+    $('#ilOther').innerHTML = D.israel.other.map(x=>`<li>${esc(t(x))}</li>`).join('');
+
+    // 6 Prospects
+    $('#prospectsTable tbody').innerHTML = D.prospects.map(p=>`
+      <tr><td><b>${esc(t(p.player))}</b></td><td>${esc(p.age)}</td><td>${esc(p.club)}</td><td>${esc(p.pos)}</td>
+      <td>${esc(t(p.form))}</td><td>${esc(t(p.rec))}</td></tr>`).join('');
+
+    // 7 Coaching
+    $('#coachingTable tbody').innerHTML = D.coaching.map(c=>`
+      <tr><td><b>${esc(c.club)}</b></td><td>${esc(t(c.movement))}</td><td>${esc(t(c.detail))}</td><td>${relBadge(c.reliability)}</td></tr>`).join('');
+
+    // 8 Analytics
+    $('#analyticsList').innerHTML = D.analytics.map(a=>`<li>${esc(t(a))}</li>`).join('');
+
+    // 9 Must watch
+    $('#watchTable tbody').innerHTML = D.mustWatch.map((g,i)=>`
+      <tr><td><b>${i+1}</b></td><td><b>${esc(t(g.matchup))}</b></td><td>${esc(t(g.competition))}</td><td>${esc(t(g.why))}</td></tr>`).join('');
+
+    // 10 Strategic
+    $('#stOpp').innerHTML = D.strategic.opportunities.map(x=>`<li>${esc(t(x))}</li>`).join('');
+    $('#stTrends').innerHTML = D.strategic.trends.map(x=>`<li>${esc(t(x))}</li>`).join('');
+    $('#stRisks').innerHTML = D.strategic.risks.map(x=>`<li>${esc(t(x))}</li>`).join('');
+
+    // Open items + sources + footer
+    $('#openItems').innerHTML = D.openItems.map(x=>`<li>${esc(t(x))}</li>`).join('');
+    $('#sources').innerHTML = D.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">↗ ${esc(s.title)}</a>`).join('');
+    document.querySelector('[data-k="footer"]').textContent = U.footer;
+  }
+
+  $('#langBtn').addEventListener('click', ()=>{ LANG = (LANG==='he')?'en':'he'; localStorage.setItem('ebd_lang',LANG); render(); });
+
+  $('#pdfBtn').addEventListener('click', function(){
+    const U = UI[LANG], el = $('#report'), btn=this, orig=btn.textContent;
+    btn.disabled=true; btn.textContent=U.pdfBusy; document.body.classList.add('pdf-mode');
+    const opt={ margin:[8,8,10,8], filename:'EuroBasket-Intel-'+D.meta.dateISO+'-'+LANG+'.pdf',
+      image:{type:'jpeg',quality:0.97}, html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}, pagebreak:{mode:['css','avoid-all']} };
+    const done=()=>{ document.body.classList.remove('pdf-mode'); btn.disabled=false; btn.textContent=orig; };
+    if(window.html2pdf){ window.html2pdf().set(opt).from(el).save().then(done).catch(()=>{done();window.print();}); }
+    else { done(); window.print(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
