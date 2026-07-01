@@ -150,6 +150,7 @@
       <span class="chip hide-sm" id="chipWindow"></span>
       <span class="chip hide-sm" id="chipUpdated"></span>
     </div>
+    <button class="btn ghost" id="refreshBtn" title="Refresh data / רענון נתונים"></button>
     <button class="btn ghost" id="langBtn" title="Switch language / החלף שפה"></button>
     <button class="btn" id="pdfBtn"></button>
   </div>
@@ -225,7 +226,7 @@
 
 <script>
 (function(){
-  const D = window.DASHBOARD_DATA;
+  let D = window.DASHBOARD_DATA;
   if(!D){ document.body.innerHTML = '<p style="padding:40px;text-align:center">data.js failed to load / data.js לא נטען.</p>'; return; }
   const $ = s => document.querySelector(s);
   const esc = t => (t==null?'':String(t)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -238,7 +239,7 @@
   const UI = {
     he: {
       brandTitle:"דשבורד מודיעין כדורסל אירופי", brandSub:"מודיעין כדורסל אירופי — תדריך לחדר ההנהלה",
-      pdf:"⬇️ הורדת PDF", lang:"🌐 EN", phaseLabel:"שלב נוכחי:",
+      pdf:"⬇️ הורדת PDF", lang:"🌐 EN", refresh:"🔄 רענון", refreshBusy:"🔄 מרענן…", refreshOk:"✅ עודכן", refreshFail:"⚠️ נכשל", phaseLabel:"שלב נוכחי:",
       s1:"תקציר מנהלים", s2:"שוק ההעברות", s3:"מודיעין יורוליג", s4:"ליגות מקומיות", s5:"כדורסל ישראלי",
       s6:"מאגר טאלנטים", s7:"מאמנים והנהלות", s8:"פינת האנליטיקה", s9:"משחקי היום", s10:"תובנות אסטרטגיות", s_src:"מקורות",
       sub1:"Executive Summary — Top 10", sub2:"Transfer Market Intelligence", sub3:"EuroLeague Intelligence",
@@ -256,7 +257,7 @@
     },
     en: {
       brandTitle:"European Basketball Intelligence", brandSub:"Front-Office Daily Briefing",
-      pdf:"⬇️ Download PDF", lang:"🌐 עב", phaseLabel:"Current phase:",
+      pdf:"⬇️ Download PDF", lang:"🌐 עב", refresh:"🔄 Refresh", refreshBusy:"🔄 Refreshing…", refreshOk:"✅ Updated", refreshFail:"⚠️ Failed", phaseLabel:"Current phase:",
       s1:"Executive Summary", s2:"Transfer Market", s3:"EuroLeague", s4:"Domestic Leagues", s5:"Israeli Basketball",
       s6:"Prospect Tracker", s7:"Coaching & Front Office", s8:"Analytics", s9:"Must-Watch Games", s10:"Strategic Insights", s_src:"Sources",
       sub1:"תקציר מנהלים — 10 המובילים", sub2:"שוק ההעברות", sub3:"מודיעין יורוליג", sub4:"ליגות מקומיות", sub5:"כדורסל ישראלי",
@@ -289,6 +290,7 @@
     $('#brandSub').textContent = U.brandSub;
     $('#pdfBtn').textContent = U.pdf;
     $('#langBtn').textContent = U.lang;
+    if(!$('#refreshBtn').dataset.busy) $('#refreshBtn').textContent = U.refresh;
     $('#chipDate').innerHTML = '📅 <b>'+esc(t(D.meta.dateLabel))+'</b>';
     $('#chipWindow').textContent = '⏱ '+t(D.meta.window);
     $('#chipUpdated').textContent = '🔄 ' + new Date(D.meta.generatedAt).toLocaleString(U.locale,{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
@@ -359,6 +361,24 @@
   }
 
   $('#langBtn').addEventListener('click', ()=>{ LANG = (LANG==='he')?'en':'he'; localStorage.setItem('ebd_lang',LANG); render(); });
+
+  $('#refreshBtn').addEventListener('click', function(){
+    const btn = this, U = UI[LANG];
+    btn.dataset.busy = '1'; btn.disabled = true; btn.textContent = U.refreshBusy;
+    fetch('data.js?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(code => {
+        (0, eval)(code);
+        if(!window.DASHBOARD_DATA) throw new Error('no data');
+        D = window.DASHBOARD_DATA;
+        render();
+        btn.textContent = U.refreshOk;
+      })
+      .catch(() => { btn.textContent = U.refreshFail; })
+      .finally(() => {
+        setTimeout(() => { delete btn.dataset.busy; btn.disabled = false; btn.textContent = UI[LANG].refresh; }, 1800);
+      });
+  });
 
   $('#pdfBtn').addEventListener('click', function(){
     const U = UI[LANG], el = $('#report'), btn=this, orig=btn.textContent;
